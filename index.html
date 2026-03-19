@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deportes Extremos</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0d0d0d;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(90deg, #ff512f, #dd2476);
+            text-align: center;
+            padding: 80px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 60px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 40px;
+            background: url('https://via.placeholder.com/1200x500') no-repeat center/cover;
+        }
+
+        .hero h2 {
+            font-size: 45px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .galeria {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .card img {
+            width: 90%;
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 70px;
+            background: #000;
+        }
+
+        /* ANIMACIONES */
+        .reveal {
+            opacity: 0;
+            transform: translateY(80px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="reveal">
+    <h1>Deportes Extremos</h1>
+    <p>Adrenalina al máximo</p>
+</header>
+
+<section class="hero reveal">
+    <h2>Vive al límite</h2>
+</section>
+
+<h2 class="section-title reveal">Galería</h2>
+
+<section class="galeria">
+    <!-- 10 imágenes con animación -->
+    <div class="card reveal"><img src="/A1.webp"></div>
+    <div class="card reveal"><img src="/A2.jpg"></div>
+    <div class="card reveal"><img src="/A3.webp"></div>
+    <div class="card reveal"><img src="/A4.jpg"></div>
+    <div class="card reveal"><img src="/A5.webp"></div>
+    <div class="card reveal"><img src="/A6.webp"></div>
+    <div class="card reveal"><img src="/A7.jpg"></div>
+    <div class="card reveal"><img src="/A8.jpg"></div>
+    <div class="card reveal"><img src="/A9.webp"></div>
+
+</section>
+
+<footer class="reveal">
+    <p>© 2026 Deportes Extremos</p>
+</footer>
+
+<script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, {
+        threshold: 0.2
+    });
+
+    reveals.forEach(reveal => {
+        observer.observe(reveal);
+    });
+</script>
+
+</body>
+</html>
